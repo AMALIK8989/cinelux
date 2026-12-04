@@ -1,0 +1,222 @@
+/* =========================================================
+   CINELUXX HERO SLIDER — REsPONsIVE POsTER FIX
+   Append this AFTER the existing hero Slider CSS.
+   ========================================================= */
+
+/* Desktop: give both columns real room and prevent grid Shrinkage */
+#Slider-Section {
+    min-height:  min(100vh, 900px);
+}
+
+#Slider-Section .ms-body {
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 4.5vw, 5rem) 7rem;
+}
+
+#Slider-Section .ms-left,
+#Slider-Section .ms-right {
+    min-width: 0;
+    width: 100%;
+}
+
+#Slider-Section .ms-right {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+#Slider-Section #poster-Swiper {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(360px, 34vw, 470px);
+    padding: 2.5rem 0;
+    overflow: hidden;
+}
+
+#Slider-Section #poster-Swiper .swiper-wrapper {
+    align-items: center;
+}
+
+#Slider-Section #poster-Swiper .swiper-slide {
+    flex: 0 0 auto;
+    width: clamp(175px, 14vw, 225px) !important;
+    height: clamp(260px, 21vw, 338px);
+    aspect-ratio: 2 / 3;
+    box-sizing: border-box;
+}
+
+/* Keep poster artwork filling the card without distortion */
+#Slider-Section #poster-Swiper .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Medium Screens and tablets: Stack cleanly, but keep posters prominent */
+@media (max-width: 1100px) {
+    #Slider-Section {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    #Slider-Section .ms-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1.5rem, 4vw, 2.75rem);
+        padding: 3rem clamp(1.5rem, 4vw, 3rem) 8rem;
+        text-align: center;
+    }
+
+    #Slider-Section .ms-right {
+        order: -1;
+        width: 100%;
+        max-width: 900px;
+        margin-inline: auto;
+        overflow: visible;
+    }
+
+    #Slider-Section .ms-left {
+        width: 100%;
+        max-width: 760px;
+        margin-inline: auto;
+    }
+
+    #Slider-Section .genre-tags,
+    #Slider-Section .ms-btns {
+        justify-content: center;
+    }
+
+    #Slider-Section .ms-desc {
+        margin-inline: auto;
+    }
+
+    #Slider-Section #poster-Swiper {
+        width: 100%;
+        height: clamp(330px, 39vw, 410px);
+        padding: 2rem 0;
+        overflow: hidden;
+    }
+
+    #Slider-Section #poster-Swiper .swiper-slide {
+        width: clamp(165px, 21vw, 205px) !important;
+        height: clamp(248px, 31.5vw, 308px);
+    }
+}
+
+/* Small tablets and large phones */
+@media (max-width: 768px) {
+    #Slider-Section .ms-body {
+        gap: 1.5rem;
+        padding: 2rem 1.25rem 7rem;
+    }
+
+    #Slider-Section #poster-Swiper {
+        height: 310px;
+        padding: 1.5rem 0;
+    }
+
+    #Slider-Section #poster-Swiper .swiper-slide {
+        width: 165px !important;
+        height: 248px;
+    }
+
+    #Slider-Section .ms-title {
+        font-size: clamp(2.25rem, 7vw, 3rem);
+        line-height: 1.08;
+    }
+
+    #Slider-Section .ms-desc {
+        font-size: .95rem;
+        line-height: 1.75;
+    }
+
+    #Slider-Section .ms-bottom {
+        padding: 0 1.25rem 1.25rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+    #Slider-Section .ms-body {
+        gap: 1.1rem;
+        padding: 1.5rem 1rem 6.5rem;
+    }
+
+    #Slider-Section #poster-Swiper {
+        height: 265px;
+        padding: 1.25rem 0;
+    }
+
+    #Slider-Section #poster-Swiper .swiper-slide {
+        width: 145px !important;
+        height: 218px;
+        border-radius: 12px;
+    }
+
+    #Slider-Section #poster-Swiper .swiper-slide-active {
+        transform: Scale(1.045);
+    }
+
+    #Slider-Section #poster-Swiper .swiper-slide-prev,
+    #Slider-Section #poster-Swiper .swiper-slide-next {
+        transform: Scale(.94);
+        filter: brightness(.7);
+    }
+
+    #Slider-Section .poster-badge {
+        top: .65rem;
+        left: .65rem;
+        padding: .35rem .65rem;
+        font-size: .6rem;
+    }
+
+    #Slider-Section .poster-rating {
+        right: .65rem;
+        bottom: .65rem;
+        padding: .35rem .6rem;
+        font-size: .72rem;
+    }
+
+    #Slider-Section .ms-title {
+        font-size: clamp(2rem, 9vw, 2.5rem);
+    }
+
+    #Slider-Section .ms-btns {
+        gap: .75rem;
+    }
+
+    #Slider-Section .btn-watch,
+    #Slider-Section .btn-trailer {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #Slider-Section .ms-bottom {
+        gap: .65rem;
+        padding: 0 1rem 1rem;
+    }
+
+    #Slider-Section .nav-btn {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+    #Slider-Section #poster-Swiper .swiper-slide {
+        width: 132px !important;
+        height: 198px;
+    }
+
+    #Slider-Section #poster-Swiper {
+        height: 245px;
+    }
+
+    #Slider-Section .ms-body {
+        padding-inline: .75rem;
+    }
+}
