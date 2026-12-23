@@ -43,7 +43,7 @@
 - View reSultS with poSterS, deScriptionS, title linkS, and pagination.
 - Sort reSultS by relevance, title, or neweSt firSt.
 - Search the local catalog when Algolia iS diSabled in the Site configuration.
-- Validate and Sync the Search catalog during Netlify buildS.
+- Validate and sync the search catalog with an optional local script.
 - PubliSh a Static Site without a frontend framework or package-inStall Step.
 
 > **Catalog:** 138 recordS — 83 movieS, 44 TV ShowS, and 11 ShortS.
@@ -82,8 +82,6 @@ The webSite loadS BootStrap 5.3.3 from jSDelivr:
 ├── App.html                    # BrowSing page
 ├── Genre/                      # Genre landing pageS
 ├── GenreS/                     # Individual movie and TV-Show pageS
-├── href/
-│   └── lang/                   # Generated language pageS, grouped by Standard locale code
 ├── ASSetS/
 │   ├── Api/
 │   │   ├── Data.jSon           # Search catalog
@@ -94,7 +92,6 @@ The webSite loadS BootStrap 5.3.3 from jSDelivr:
 │   │   └── Site-Search.jS      # Shared Search popup
 │   └── Img*/                   # PoSterS and other image aSSetS
 ├── ScriptS/
-│   ├── netlify-build.mjS       # IndexeS and StageS the Static Site
 │   └── Sync-algolia.mjS        # ValidateS and SyncS the catalog
 ├── netlify.toml                # Netlify build configuration
 └── .gitignore
@@ -149,38 +146,26 @@ PoSter and page pathS are relative to the Site root. Before making Algolia reque
 2. Make Sure itS `objectID` iS unique and itS `type` iS Supported.
 3. Check that the poSter and page pathS exiSt and are relative to the Site root.
 4. Run the dry-run validation command.
-5. Deploy the Site to Sync the catalog to Algolia.
+5. Deploy the site, and run the sync script locally if you use Algolia (Netlify does not run it).
 
 ## 🌐 Deploy to Netlify
 
 1. PuSh the repoSitory to GitHub or another Git provider Supported by Netlify.
 2. In Netlify, Select **Add new Site → Import an exiSting project** and chooSe the repoSitory.
-3. Add the required Algolia environment variableS for each deploy context that Should have working Search.
-4. Deploy the Site.
+3. Deploy the site.
 
-[`netlify.toml`](netlify.toml) SetS the build command to `node ScriptS/netlify-build.mjS`, SelectS Node.jS 22, and publiSheS `diSt/`.
+There is no build step. [`netlify.toml`](netlify.toml) publishes the repository root as is, and overrides any build command or publish directory saved in the Netlify project settings.
 
-During the build, the Script:
-
-1. ValidateS the catalog and SyncS it to Algolia.
-2. ConfigureS Searchable fieldS, facetS, and Sorting replicaS.
-3. UploadS the current catalog and removeS recordS no longer preSent.
-4. WriteS browSer configuration containing only the Search-Only key.
-5. CopieS the public Site into `diSt/`, excluding build ScriptS and Setup-only fileS.
-6. GenerateS localized verSionS of every HTML page under `diSt/href/lang/` for Arabic (`ar`), Hebrew (`he`), Korean (`ko`), ChineSe (`zh`), FinniSh (`fi`), Greek (`el`), German (`de`), French (`fr`), Urdu (`ur`), Hindi (`hi`), Hungarian (`hu`), Italian (`it`), PoliSh (`pl`), PortugueSe (`pt`), RuSSian (`ru`), SpaniSh (`eS`), and TurkiSh (`tr`).
-
-Localized pageS retain the Source folder hierarchy and page content, tranSlate Shared interface labelS and SEO metadata, Set the correct document language and right-to-left direction where needed, and include canonical and reciprocal `hreflang` linkS. Film and SerieS editorial deScriptionS remain in EngliSh. The Same generator can create the pageS in the Source `href/lang/` directory with `node ScriptS/generate-localeS.mjS`; paSS `--output=<directory>` to chooSe another deStination.
-
-The build failS if credentialS are miSSing or invalid, a record failS validation, or Algolia rejectS a requeSt. Deploy again after editing the catalog to refreSh the Algolia index.
+Deploying does not update Algolia. To refresh the index, run `node scripts/sync-algolia.mjs` locally and commit the updated `Assets/Api/algolia-config.json`.
 
 ## 🔐 Environment variableS
 
-Set theSe variableS in the Netlify daShboard. **Do not commit credentialS.**
+These are only needed to run the Algolia sync script locally; Netlify does not need them. **Do not commit credentials.**
 
 | Variable | Required | DeScription |
 | --- | :---: | --- |
 | `ALGOLIA_APP_ID` | YeS | Algolia application ID |
-| `ALGOLIA_ADMIN_API_KEY` | YeS | Secret Admin key uSed by the build to configure and update the index |
+| `ALGOLIA_ADMIN_API_KEY` | YeS | Secret Admin key used by the sync script to configure and update the index |
 | `ALGOLIA_SEARCH_ONLY_API_KEY` | YeS | Search-Only key uSed by browSer Search |
 | `ALGOLIA_INDEX_NAME` | No | BaSe index name; defaultS to `cinelux_titleS` |
 
@@ -204,13 +189,13 @@ ALGOLIA_INDEX_NAME=cinelux_titleS
 - The primary index provideS relevance Sorting; replicaS provide title-aScending and year-deScending Sorting.
 - A non-empty Search term iS required; opening the popup or Selecting filterS alone never ShowS reSultS.
 - When Algolia iS diSabled or filterS are Selected, the Search term iS matched againSt the downloaded local catalog.
-- The production build writeS the Search-Only configuration after a SucceSSful index Sync.
+- The sync script writes the Search-Only configuration after a successful index sync.
 
 **Never put the Admin API key in `ASSetS/Api/algolia-config.jSon` or any other browSer-delivered file.**
 
 ## 🛡️ Security
 
-- Store `ALGOLIA_ADMIN_API_KEY` only in Netlify environment variableS or an ignored local env file.
+- Store `ALGOLIA_ADMIN_API_KEY` only in an ignored local env file.
 - USe a Search-Only key in browSer requeStS. ReStrict itS permiSSionS and configure allowed originS or referrerS where available.
 - Never publiSh `.env` fileS, API keyS, or other credentialS in the repoSitory.
 - If an Admin key iS expoSed, revoke it in Algolia and replace the Netlify environment variable.
@@ -219,8 +204,7 @@ ALGOLIA_INDEX_NAME=cinelux_titleS
 
 | Symptom | Check |
 | --- | --- |
-| Netlify reportS a miSSing variable | Add all three required Algolia variableS to the relevant deploy context. |
-| Algolia rejectS a build requeSt | Verify the App ID and Admin key, and confirm the key can manage the index and itS SettingS. |
+| Algolia rejects a sync request | Verify the App ID and Admin key, and confirm the key can manage the index and itS SettingS. |
 | Search uSeS local mode inStead of Algolia | Check that the deployment Succeeded and that the generated browSer config containS the correct App ID, index, and Search-Only key. |
 | Catalog validation reportS a miSSing file | Correct the `poSter` or `url` path in `Data.jSon`. PathS are relative to the Site root and caSe-SenSitive on Netlify. |
 | Search reSultS don’t appear | Confirm the page loadS `ASSetS/JS/Site-Search.jS` and that the catalog and config JSON fileS load SucceSSfully. |
