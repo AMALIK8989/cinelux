@@ -39,7 +39,7 @@
         .cx-search-input-wrap Span{color:#c7c9d1;font-Size:20px}
         .cx-search-input{width:100%;padding:14px 0;border:0;outline:0;background:transparent;color:#fff;font:16px System-ui,Sans-Serif}
         .cx-search-input::placeholder{color:#979ba7}
-        .cx-search-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+        .cx-search-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
         .cx-search-filter{width:100%;padding:10px 12px;border:1px Solid rgba(255,255,255,.16);border-radius:8px;background:#191e2a;color:#f4f4f6;font:14px System-ui,Sans-Serif}
         .cx-search-results{max-height:calc(84vh - 190px);overflow:auto;padding:0 22px 22px}
         .cx-search-count{margin:0 0 10px;color:#b9bdc8;font-Size:13px}
@@ -102,8 +102,19 @@
                 </label>
 
                 <div class="cx-search-filters">
+                    <Select class="cx-search-filter cx-search-field" aria-label="Search by field">
+                        <option value="all">All fields</option>
+                        <option value="title">Title</option>
+                        <option value="genres">Genres</option>
+                        <option value="year">Year</option>
+                    </Select>
+
                     <Select class="cx-search-filter cx-search-genre" aria-label="Filter by genre">
                         <option value="">All genres</option>
+                    </Select>
+
+                    <Select class="cx-search-filter cx-search-year" aria-label="Filter by year">
+                        <option value="">All years</option>
                     </Select>
 
                     <Select class="cx-search-filter cx-search-type" aria-label="Filter by content type">
@@ -112,7 +123,7 @@
 
                     <Select class="cx-search-filter cx-search-sort" aria-label="sort search results">
                         <option value="relevance">Most relevant</option>
-                        <option value="title">Title A–Z</option>
+                        <option value="title">Alphabetical A–Z</option>
                         <option value="newest">Newest first</option>
                     </Select>
                 </div>
@@ -129,7 +140,9 @@
     document.body.append(trigger, overlay);
 
     const input = overlay.querySelector(".cx-search-input");
+    const searchField = overlay.querySelector(".cx-search-field");
     const genreFilter = overlay.querySelector(".cx-search-genre");
+    const yearFilter = overlay.querySelector(".cx-search-year");
     const typeFilter = overlay.querySelector(".cx-search-type");
     const sortFilter = overlay.querySelector(".cx-search-sort");
     const count = overlay.querySelector(".cx-search-count");
@@ -241,7 +254,7 @@
             }
 
             const genres = [
-                ...new set(
+                ...new Set(
                     catalog.flatMap(item =>
                         Array.isArray(item.genres) ? item.genres : []
                     )
@@ -251,8 +264,16 @@
                 .sort((a, b) => a.localeCompare(b));
 
             const types = [
-                ...new set(catalog.map(item => item.type).filter(Boolean))
+                ...new Set(catalog.map(item => item.type).filter(Boolean))
             ].sort((a, b) => a.localeCompare(b));
+
+            const years = [
+                ...new Set(
+                    catalog
+                        .map(item => item.year)
+                        .filter(year => Number.isInteger(year))
+                )
+            ].sort((a, b) => b - a);
 
             genres.forEach(value => {
                 genreFilter.append(option(value, value));
@@ -260,6 +281,10 @@
 
             types.forEach(value => {
                 typeFilter.append(option(typeLabel(value), value));
+            });
+
+            years.forEach(value => {
+                yearFilter.append(option(String(value), String(value)));
             });
 
             initialized = true;
@@ -275,7 +300,7 @@
 
     // LOCAL SEARCH RELEVANCE SCORING
 
-    function score(item, query) {
+    function score(item, query, field = "all") {
         const normalizedQuery = textOf(query);
 
         if (!normalizedQuery) return 0;
@@ -287,18 +312,27 @@
         ).map(textOf);
 
         const description = textOf(item.description);
+        const year = String(item.year || "");
 
-        if (title === normalizedQuery) return 3;
-
-        if (title.startsWith(normalizedQuery)) return 2;
-
-        if (
-            title.includes(normalizedQuery) ||
-            genres.some(value => value.includes(normalizedQuery))
-        ) {
-            return 1;
+        if (field === "title") {
+            if (title === normalizedQuery) return 3;
+            if (title.startsWith(normalizedQuery)) return 2;
+            return title.includes(normalizedQuery) ? 1 : -1;
         }
 
+        if (field === "genres") {
+            return genres.some(value => value.includes(normalizedQuery)) ? 1 : -1;
+        }
+
+        if (field === "year") {
+            return year.includes(normalizedQuery) ? 2 : -1;
+        }
+
+        if (title === normalizedQuery) return 3;
+        if (title.startsWith(normalizedQuery)) return 2;
+        if (title.includes(normalizedQuery)) return 1;
+        if (genres.some(value => value.includes(normalizedQuery))) return 1;
+        if (year.includes(normalizedQuery)) return 1;
         if (description.includes(normalizedQuery)) return 0.5;
 
         return -1;
@@ -412,6 +446,10 @@
 
             typeFilter.value
                 ? `type:${JSON.stringify(typeFilter.value)}`
+                : "",
+
+            yearFilter.value
+                ? `year:${yearFilter.value}`
                 : ""
         ].filter(Boolean).join(" AND ");
     }
@@ -433,11 +471,22 @@
     // ALGOLIA SEARCH
 
     async function searchAlgolia(query, page, signal) {
+        const searchableAttributes = {
+            all: ["title", "genres", "year", "description"],
+            title: ["title"],
+            genres: ["genres"],
+            year: ["year"]
+        };
+
         const parameters = new URLSearchParams({
             query,
             page: String(page),
             hitsPerPage: String(hitsPerPage),
-            facets: JSON.stringify(["genres", "type"]),
+            facets: JSON.stringify(["genres", "type", "year"]),
+            restrictSearchableAttributes: JSON.stringify(
+                searchableAttributes[searchField.value] ||
+                searchableAttributes.all
+            ),
             attributesToRetrieve: JSON.stringify(attributesToRetrieve)
         });
 
@@ -451,7 +500,7 @@
             `https://${algoliaConfig.appId}-dsn.algolia.net/1/indexes/${encodeURIComponent(selectedIndex())}/query`;
 
         const response = await fetch(endpoint, {
-            method: "POsT",
+            method: "POST",
 
             headers: {
                 "content-type": "application/json",
@@ -492,7 +541,8 @@
         const filtered = catalog
             .filter(item => {
                 const matchesQuery =
-                    !query || score(item, query) >= 0;
+                    !query ||
+                    score(item, query, searchField.value) >= 0;
 
                 const matchesGenre =
                     !genreFilter.value ||
@@ -505,7 +555,16 @@
                     !typeFilter.value ||
                     item.type === typeFilter.value;
 
-                return matchesQuery && matchesGenre && matchesType;
+                const matchesYear =
+                    !yearFilter.value ||
+                    item.year === Number(yearFilter.value);
+
+                return (
+                    matchesQuery &&
+                    matchesGenre &&
+                    matchesType &&
+                    matchesYear
+                );
             })
 
             .sort((a, b) => {
@@ -518,7 +577,8 @@
                         a.title.localeCompare(b.title);
                 }
 
-                return score(b, query) - score(a, query) ||
+                return score(b, query, searchField.value) -
+                    score(a, query, searchField.value) ||
                     a.title.localeCompare(b.title);
             });
 
@@ -551,11 +611,7 @@
 
         const query = input.value.trim();
 
-        const hasFilters = Boolean(
-            genreFilter.value || typeFilter.value
-        );
-
-        if (!query && !hasFilters) {
+        if (!query) {
             currentPage = 0;
             totalPages = 0;
             totalHits = 0;
@@ -730,7 +786,15 @@
         void search();
     });
 
+    yearFilter.addEventListener("change", () => {
+        void search();
+    });
+
     typeFilter.addEventListener("change", () => {
+        void search();
+    });
+
+    searchField.addEventListener("change", () => {
         void search();
     });
 
