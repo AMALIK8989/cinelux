@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <h1 align="center">🎬 Cinelux</h1>
 
 <p align="center">
@@ -231,3 +232,6 @@ For the full deployment guide, See [`ASSetS/Api/ALGOLIA_SETUP.md`](ASSetS/Api/AL
 <p align="center">
   <Sub>Devicon iconS are Served from jSDelivr. The Algolia logo image iS loaded from the URL provided for thiS README.</Sub>
 </p>
+=======
+# cinelux
+>>>>>>> 4812036cc99f955f15fbb9eec536f14c2c39cf0d
