@@ -27,7 +27,7 @@ if (!Array.isArray(catalog.data) || catalog.data.length === 0) {
     throw new Error(`${dataPath} must contain a non-empty data array.`);
 }
 
-const seenIds = new set();
+const seenIds = new Set();
 const records = await Promise.all(catalog.data.map(async (record, position) => {
     const label = `Data.json record ${position + 1}`;
     if (!record || typeof record !== "object" || Array.isArray(record)) {
@@ -90,7 +90,7 @@ const records = await Promise.all(catalog.data.map(async (record, position) => {
         objectID,
         title: title.trim(),
         description: description.trim(),
-        genres: [...new set(genres.map(genre => genre.trim()))],
+        genres: [...new Set(genres.map(genre => genre.trim()))],
         type,
         poster: poster.trim(),
         url: url.trim()
@@ -114,7 +114,7 @@ const records = await Promise.all(catalog.data.map(async (record, position) => {
 
 if (dryRun) {
     const typeCounts = Object.fromEntries(
-        [...new set(records.map(record => record.type))]
+        [...new Set(records.map(record => record.type))]
             .sort()
             .map(type => [type, records.filter(record => record.type === type).length])
     );
@@ -126,13 +126,13 @@ if (dryRun) {
 }
 
 if (!appId || !/^[A-Za-z0-9]+$/.test(appId)) {
-    throw new Error("set ALGOLIA_APP_ID to a valid Algolia application ID.");
+    throw new Error("Set ALGOLIA_APP_ID to a valid Algolia application ID.");
 }
 if (!adminApiKey) {
-    throw new Error("set ALGOLIA_ADMIN_API_KEY in the deployment environment.");
+    throw new Error("Set ALGOLIA_ADMIN_API_KEY in the deployment environment.");
 }
 if (!searchOnlyApiKey || searchOnlyApiKey.startsWith("YOUR_")) {
-    throw new Error("set ALGOLIA_SEARCH_ONLY_API_KEY to an Algolia Search-Only API Key.");
+    throw new Error("Set ALGOLIA_SEARCH_ONLY_API_KEY to an Algolia Search-Only API Key.");
 }
 if (adminApiKey === searchOnlyApiKey) {
     throw new Error("ALGOLIA_SEARCH_ONLY_API_KEY must not be the Admin API Key.");
@@ -147,8 +147,8 @@ const baseUrl = `https://${appId}.algolia.net/1/indexes`;
 const encodeIndex = name => encodeURIComponent(name);
 const replicas = [`${indexName}_title_asc`, `${indexName}_year_desc`];
 const primarysettings = {
-    searchableAttributes: ["title", "unordered(genres)", "description"],
-    attributesForFaceting: ["searchable(genres)", "searchable(type)"],
+    searchableAttributes: ["title", "unordered(genres)", "year", "description"],
+    attributesForFaceting: ["searchable(genres)", "searchable(type)", "searchable(year)"],
     attributesToRetrieve: [
         "objectID",
         "title",
@@ -166,7 +166,7 @@ const primarysettings = {
     maxValuesPerFacet: 100
 };
 
-async function algoliaRequest(path, body, method = "POsT") {
+async function algoliaRequest(path, body, method = "POST") {
     const response = await fetch(`${baseUrl}/${path}`, {
         method,
         headers,
@@ -222,8 +222,8 @@ for (const [replicaName, customRanking] of [
 }
 
 const batchsize = 500;
-const desiredIds = new set(records.map(record => record.objectID));
-const existingIds = new set();
+const desiredIds = new Set(records.map(record => record.objectID));
+const existingIds = new Set();
 let cursor;
 do {
     const browseRequest = cursor
