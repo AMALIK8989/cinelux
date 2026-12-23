@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", async () => {
     try {
-        const response = await fetch("../../Assets/Api/Slide.json");
+        const response = await fetch("../../Assets/Api/slide.json");
         if (!response.ok) throw new Error("Unable to load Slider data.");
         const json = await response.json();
         const movies = json.data;
@@ -48,7 +48,8 @@ async function buildslider(movies) {
     posterWrapper.innerHTML = movies.map(movie => `
         <div class="swiper-slide">
             <span class="poster-badge">${movie.badge}</span>
-            <img src="${movie.poster}" alt="${movie.title}" loading="lazy">
+            <img src="${movie.poster}" alt="${movie.title}"  loading="lazy"
+    decoding="async">
             <div class="poster-rating">
                 <svg viewBox="0 0 24 24">
                     <polygon points="12 2 15.09 8.26 22 9.27
@@ -64,7 +65,7 @@ async function buildslider(movies) {
 
     // Wait for poster + bg images to actually load before initializing Swiper,
     // otherwise Slide heights/positions can be measured wrong and cause jumps.
-    await preloadImages(movies.flatMap(m => [m.bgImage, m.poster]));
+    await preloadImages(movies.flatMap(m => [m.bgImage]));
 
     //------------------------------------------------------
     // Swipers
@@ -87,6 +88,7 @@ async function buildslider(movies) {
     centeredSlides: true,
     slidesPerView: 3,
     spaceBetween: 18,
+    lazyPreloadPrevNext: 1,
     speed: 700,
     grabCursor: true,
     autoplay: {
@@ -96,7 +98,7 @@ async function buildslider(movies) {
     breakpoints: {
         0: { slidesPerView: 2, spaceBetween: 12 },
         768: { slidesPerView: 3, spaceBetween: 18 },
-        1200: { slidesPerView: 3, spaceBetween: 24 }
+        1200: { slidesPerView: 3, spaceBetween: 19 }
     },
     on: {
         slideChange() {

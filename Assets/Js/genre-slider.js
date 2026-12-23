@@ -7,11 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const actionSwiper = new Swiper('.actionSwiper', {
-        // Responsive breakpoints
         slidesPerView: 2, // Default for Smallest Screens
         spaceBetween: 10,
         loop: true,
-        
+        lazyPreloadPrevNext: 1,
         breakpoints: {
             // Tablet
             576: {
@@ -34,20 +33,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 spaceBetween: 25
             }
         },
-
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
     });
 
     // Initialize Romance Swiper
-const romanceSwiper = new Swiper('.romanceSwiper', {
-     slidesPerView: 2, // Default for Smallest Screens
+    const romanceSwiper = new Swiper('.romanceSwiper', {
+        slidesPerView: 2, // Default for Smallest Screens
         spaceBetween: 10,
-         loop: true,
-        
+        loop: true,
+        lazyPreloadPrevNext: 1,
         breakpoints: {
             // Tablet
             576: {
@@ -70,21 +65,15 @@ const romanceSwiper = new Swiper('.romanceSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-         grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-const thrillerSwiper = new Swiper('.thrillerSwiper', {
-   slidesPerView: 2, // Default for Smallest Screens
+    const thrillerSwiper = new Swiper('.thrillerSwiper', {
+        slidesPerView: 2, // Default for Smallest Screens
         spaceBetween: 10,
-         loop: true,
-        
+        loop: true,
+        lazyPreloadPrevNext: 1,
         breakpoints: {
             // Tablet
             576: {
@@ -107,22 +96,17 @@ const thrillerSwiper = new Swiper('.thrillerSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-         grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-// --- Adventure Slider ---
-const adventureSwiper = new Swiper('.adventureSwiper', {
-    loop: true, // INFINITE LOOP
-    slidesPerView: 2,
-    spaceBetween: 10,
-   breakpoints: {
+    // --- Adventure Slider ---
+    const adventureSwiper = new Swiper('.adventureSwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
             // Tablet
             576: {
                 slidesPerView: 2,
@@ -144,22 +128,17 @@ const adventureSwiper = new Swiper('.adventureSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-    grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-// --- Horror Slider ---
-const horrorSwiper = new Swiper('.horrorSwiper', {
-    loop: true, // INFINITE LOOP
-    slidesPerView: 2,
-    spaceBetween: 10,
-   breakpoints: {
+    // --- Horror Slider ---
+    const horrorSwiper = new Swiper('.horrorSwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
             // Tablet
             576: {
                 slidesPerView: 2,
@@ -181,22 +160,17 @@ const horrorSwiper = new Swiper('.horrorSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-    grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-// --- Indie Slider ---
-const indieSwiper = new Swiper('.indieSwiper', {
-      loop: true, // INFINITE LOOP
-    slidesPerView: 2,
-    spaceBetween: 10,
-   breakpoints: {
+    // --- Indie Slider ---
+    const indieSwiper = new Swiper('.indieSwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
             // Tablet
             576: {
                 slidesPerView: 2,
@@ -218,22 +192,17 @@ const indieSwiper = new Swiper('.indieSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-    grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-// --- TV Shows Slider ---
-const tvshowsSwiper = new Swiper('.tvshowsSwiper', {
-   loop: true, // INFINITE LOOP
-    slidesPerView: 2,
-    spaceBetween: 10,
-   breakpoints: {
+    // --- TV Shows Slider ---
+    const tvshowsSwiper = new Swiper('.tvshowsSwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
             // Tablet
             576: {
                 slidesPerView: 2,
@@ -255,22 +224,17 @@ const tvshowsSwiper = new Swiper('.tvshowsSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
-        },
-    grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
-
-// --- Animated Slider ---
-const animatedSwiper = new Swiper('.animatedSwiper', {
-    loop: true, // INFINITE LOOP
-    slidesPerView: 2,
-    spaceBetween: 10,
-   breakpoints: {
+    // --- Animated Slider ---
+    const animatedSwiper = new Swiper('.animatedSwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
             // Tablet
             576: {
                 slidesPerView: 2,
@@ -292,15 +256,40 @@ const animatedSwiper = new Swiper('.animatedSwiper', {
                 spaceBetween: 25
             }
         },
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
 
-        // Navigation
-        navigation: {
-            nextEl: '.swiper-next-action',
-            prevEl: '.swiper-prev-action',
+    const bollySwiper = new Swiper('.bollySwiper', {
+        loop: true, // INFINITE LOOP
+        slidesPerView: 2,
+        spaceBetween: 10,
+        lazyPreloadPrevNext: 1,
+        breakpoints: {
+            // Tablet
+            576: {
+                slidesPerView: 2,
+                spaceBetween: 15
+            },
+            // Small Desktop
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 20
+            },
+            // Large Desktop
+            1024: {
+                slidesPerView: 4,
+                spaceBetween: 25
+            },
+            // Extra Large
+            1400: {
+                slidesPerView: 5,
+                spaceBetween: 25
+            }
         },
-    grabCursor: true,
-    freeMode: { enabled: true, Sticky: false },
-});
+        grabCursor: true,
+        freeMode: { enabled: true, sticky: false },
+    });
+  
 
 });
-
