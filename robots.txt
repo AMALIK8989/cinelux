@@ -1,0 +1,7 @@
+
+User-agent: *
+Allow: /
+Disallow: /Assets/Css/
+Disallow: /Assets/Js/
+
+Sitemap: https://cineluxx.netlify.app/sitemap.xml
