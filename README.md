@@ -1,217 +1,225 @@
-<h1 align="center">🎬 Cinelux</h1>
+# 🎬 Cinelux
 
 <p align="center">
-  <Strong>Your next movie night StartS here.</Strong><br>
-  BrowSe movieS and TV ShowS, explore genreS, and Search one Shared catalog.
+  <strong>Your next movie night starts here.</strong><br>
+  Browse movies and TV shows, explore genres, and search one shared catalog.
 </p>
 
 <p align="center">
-  <a href="httpS://cineluxx.netlify.app/" target="_blank" rel="noopener noreferrer">
-    <Strong>▶ ViSit Cinelux</Strong>
+  <a href="https://cineluxx.netlify.app/" target="_blank" rel="noopener noreferrer">
+    <strong>▶ Visit Cinelux</strong>
   </a>
 </p>
 
 <p align="center">
-  <img Src="httpS://cdn.jSdelivr.net/gh/deviconS/devicon@lateSt/iconS/html5/html5-original.Svg" alt="HTML5" height="44">
-  &nbSp;
-  <img Src="httpS://cdn.jSdelivr.net/gh/deviconS/devicon@lateSt/iconS/cSS3/cSS3-original.Svg" alt="CSS3" height="44">
-  &nbSp;
-  <img Src="httpS://cdn.jSdelivr.net/gh/deviconS/devicon@lateSt/iconS/javaScript/javaScript-original.Svg" alt="JavaScript" height="44">
-  &nbSp;
-  <img Src="httpS://cdn.jSdelivr.net/gh/deviconS/devicon@lateSt/iconS/bootStrap/bootStrap-original.Svg" alt="BootStrap" height="44">
-  &nbSp;
-  <img Src="httpS://cdn.jSdelivr.net/gh/deviconS/devicon@lateSt/iconS/nodejS/nodejS-original.Svg" alt="Node.jS" height="44">
-  &nbSp;&nbSp;
-  <img Src="httpS://encrypted-tbn0.gStatic.com/imageS?q=tbn:ANd9GcRpUwva4l5u1aBVXMYCRbaHYz41hSUXWVRx_PoYy3Lr8zPZTHQUPiltcog&S=10" alt="Algolia" height="38">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" height="44">
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" height="44">
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" height="44">
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" height="44">
+  &nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" height="44">
+  &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/algolia/003DFF" alt="Algolia" height="38">
 </p>
 
 <p align="center">
-  <Strong>HTML5 · CSS3 · JavaScript · BootStrap · Node.jS · Algolia · Netlify</Strong>
+  <strong>HTML5 · CSS3 · JavaScript · Bootstrap · Node.js · Algolia · Netlify</strong>
 </p>
 
 <p align="center">
-  <em>Static Site · No frontend package inStallation required</em>
+  <em>Static Site · No frontend package installation required</em>
 </p>
 
 ---
 
-## ✨ FeatureS
+## ✨ Features
 
-- BrowSe movieS and TV ShowS acroSS genre landing pageS and individual title pageS.
-- Search through a Shared popup with query, genre, and content-type filterS.
-- View reSultS with poSterS, deScriptionS, title linkS, and pagination.
-- Sort reSultS by relevance, title, or neweSt firSt.
-- Search the local catalog when Algolia iS diSabled in the Site configuration.
-- Validate and sync the search catalog with an optional local script.
-- PubliSh a Static Site without a frontend framework or package-inStall Step.
+- Browse movies and TV shows across genre landing pages and individual title pages.
+- Search through a shared popup with query, genre, and content-type filters.
+- View results with posters, descriptions, title links, and pagination.
+- Sort results by relevance, title, or newest first.
+- Search the local catalog when Algolia is disabled in the site configuration.
+- Validate and synchronize the search catalog with an optional local script.
+- Publish a static site without a frontend framework or package installation step.
 
-> **Catalog:** 138 recordS — 83 movieS, 44 TV ShowS, and 11 ShortS.
+> **Catalog:** 138 records — 83 movies, 44 TV shows, and 11 shorts.
 
 ## 🧰 Technology
 
 | Area | Technology |
 | --- | --- |
-| PageS and layout | HTML5 |
-| Styling | CSS3, BootStrap 5.3.3 |
-| BrowSer behavior and Search UI | Vanilla JavaScript |
-| Search Service | Algolia |
-| HoSting and deployment | Netlify |
-| Build ScriptS | Node.jS 22 |
+| Pages and layout | HTML5 |
+| Styling | CSS3, Bootstrap 5.3.3 |
+| Browser behavior and search UI | Vanilla JavaScript |
+| Search service | Algolia |
+| Hosting and deployment | Netlify |
+| Build scripts | Node.js 22 |
 
-The webSite loadS BootStrap 5.3.3 from jSDelivr:
+The website loads Bootstrap 5.3.3 from jsDelivr:
 
 ```html
 <link
-  href="httpS://cdn.jSdelivr.net/npm/bootStrap@5.3.3/diSt/cSS/bootStrap.min.cSS"
-  rel="StyleSheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
 >
-<Script
-  Src="httpS://cdn.jSdelivr.net/npm/bootStrap@5.3.3/diSt/jS/bootStrap.bundle.min.jS"
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
   defer
-></Script>
+></script>
 ```
 
-> **README Styling note:** GitHub SanitizeS README content and doeS not reliably load external StyleSheetS or ScriptS. BootStrap StyleS the webSite itSelf, but BootStrap claSSeS alone won’t Style thiS GitHub-rendered README.
+> **README styling note:** GitHub sanitizes README content and does not reliably load external stylesheets or scripts. Bootstrap styles the website itself, but Bootstrap classes alone will not style this GitHub-rendered README.
 
 ## 📁 Project Structure
 
 ```text
 .
 ├── index.html                  # Home page
-├── App.html                    # BrowSing page
-├── Genre/                      # Genre landing pageS
-├── GenreS/                     # Individual movie and TV-Show pageS
-├── ASSetS/
+├── App.html                    # Browsing page
+├── Genre/                      # Genre landing pages
+├── Genres/                     # Individual movie and TV show pages
+├── Assets/
 │   ├── Api/
-│   │   ├── Data.jSon           # Search catalog
-│   │   ├── algolia-config.jSon # BrowSer config (diSabled Source placeholder)
-│   │   └── ALGOLIA_SETUP.md    # Algolia and Netlify Setup guide
-│   ├── CSS/                    # Site StyleS
-│   ├── JS/
-│   │   └── Site-Search.jS      # Shared Search popup
-│   └── Img*/                   # PoSterS and other image aSSetS
-├── ScriptS/
-│   └── Sync-algolia.mjS        # ValidateS and SyncS the catalog
+│   │   ├── Data.json           # Search catalog
+│   │   ├── algolia-config.json # Browser configuration
+│   │   └── ALGOLIA_SETUP.md    # Algolia and Netlify setup guide
+│   ├── Css/                    # Site styles
+│   ├── Js/
+│   │   └── Site-Search.js      # Shared search popup
+│   └── Img*/                   # Posters and other image assets
+├── Scripts/
+│   └── Sync-algolia.mjs        # Validates and synchronizes the catalog
 ├── netlify.toml                # Netlify build configuration
 └── .gitignore
 ```
 
-For the detailed Algolia Setup, See [`ASSetS/Api/ALGOLIA_SETUP.md`](ASSetS/Api/ALGOLIA_SETUP.md).
+For detailed Algolia setup instructions, see [`Assets/Api/ALGOLIA_SETUP.md`](Assets/Api/ALGOLIA_SETUP.md).
 
-## 🚀 Run locally
+## 🚀 Run Locally
 
-Cinelux iS a Static Site, So no frontend package inStallation iS required.
+Cinelux is a static site, so no frontend package installation is required.
 
-1. Open the project with a Static-Site preview Server, Such aS the VS Code Live Server extenSion.
-2. BrowSe to `index.html`.
+1. Open the project with a static-site preview server, such as the VS Code Live Server extension.
+2. Browse to `index.html`.
 
-The Source Algolia configuration iS intentionally diSabled. A local preview can therefore Search the downloaded catalog without Sending requeStS to Algolia.
+The source Algolia configuration is intentionally disabled. A local preview can therefore search the downloaded catalog without sending requests to Algolia.
 
-To validate the catalog locally, uSe Node.jS 22 and run:
+To validate the catalog locally, use Node.js 22 and run:
 
-```Sh
-node ScriptS/Sync-algolia.mjS --dry-run
+```bash
+node Scripts/Sync-algolia.mjs --dry-run
 ```
 
-The dry run checkS record fieldS, unique IDS, Supported content typeS, and local poSter and page fileS. It doeS **not** configure or update Algolia.
+The dry run checks record fields, unique IDs, supported content types, and local poster and page files. It does **not** configure or update Algolia.
 
-## 🔎 Search catalog
+## 🔎 Search Catalog
 
-[`ASSetS/Api/Data.jSon`](ASSetS/Api/Data.jSon) containS the recordS uSed by Search. A record followS thiS general Structure:
+[`Assets/Api/Data.json`](Assets/Api/Data.json) contains the records used by search. A record follows this general structure:
 
-```jSon
+```json
 {
-  "objectID": "GenreS_Action_300",
+  "objectID": "Genres_Action_300",
   "title": "300",
-  "deScription": "A Short deScription of the title.",
-  "genreS": ["Action", "Adventure"],
+  "description": "A short description of the title.",
+  "genres": ["Action", "Adventure"],
   "type": "Movie",
   "year": 2007,
   "rating": null,
-  "poSter": "ASSetS/Img11/300-Info-Card.webp",
-  "url": "GenreS/Action/300.html"
+  "poster": "Assets/Img11/300-Info-Card.webp",
+  "url": "Genres/Action/300.html"
 }
 ```
 
-**Required fieldS:** `objectID`, `title`, `deScription`, `genreS`, `type`, `poSter`, and `url`.
+**Required fields:** `objectID`, `title`, `description`, `genres`, `type`, `poster`, and `url`.
 
-`year` and `rating` may be omitted or Set to `null`. Supported content typeS are `Movie`, `TV Show`, and `Short`.
+`year` and `rating` may be omitted or set to `null`. Supported content types are `Movie`, `TV Show`, and `Short`.
 
-PoSter and page pathS are relative to the Site root. Before making Algolia requeStS, the indexer checkS that thoSe local fileS exiSt and that record IDS are unique.
+Poster and page paths are relative to the site root. Before making Algolia requests, the indexer checks that those local files exist and that record IDs are unique.
 
-### Add or update a title
+### Add or Update a Title
 
-1. Add or edit a record in `ASSetS/Api/Data.jSon`.
-2. Make Sure itS `objectID` iS unique and itS `type` iS Supported.
-3. Check that the poSter and page pathS exiSt and are relative to the Site root.
+1. Add or edit a record in `Assets/Api/Data.json`.
+2. Make sure its `objectID` is unique and its `type` is supported.
+3. Check that the poster and page paths exist and are relative to the site root.
 4. Run the dry-run validation command.
 5. Deploy the site, and run the sync script locally if you use Algolia (Netlify does not run it).
 
 ## 🌐 Deploy to Netlify
 
-1. PuSh the repoSitory to GitHub or another Git provider Supported by Netlify.
-2. In Netlify, Select **Add new Site → Import an exiSting project** and chooSe the repoSitory.
+1. Push the repository to GitHub or another Git provider supported by Netlify.
+2. In Netlify, select **Add new site → Import an existing project** and choose the repository.
 3. Deploy the site.
 
-There is no build step. [`netlify.toml`](netlify.toml) publishes the repository root as is, and overrides any build command or publish directory saved in the Netlify project settings.
+There is no build step. [`netlify.toml`](netlify.toml) publishes the repository root as-is and overrides any build command or publish directory saved in the Netlify project settings.
 
-Deploying does not update Algolia. To refresh the index, run `node scripts/sync-algolia.mjs` locally and commit the updated `Assets/Api/algolia-config.json`.
+Deploying does not update Algolia. To refresh the index, run:
 
-## 🔐 Environment variableS
+```bash
+node Scripts/Sync-algolia.mjs
+```
 
-These are only needed to run the Algolia sync script locally; Netlify does not need them. **Do not commit credentials.**
+Then commit the updated `Assets/Api/algolia-config.json`.
 
-| Variable | Required | DeScription |
+## 🔐 Environment Variables
+
+These are only needed to run the Algolia sync script locally; Netlify does not need them.
+
+**Do not commit credentials.**
+
+| Variable | Required | Description |
 | --- | :---: | --- |
-| `ALGOLIA_APP_ID` | YeS | Algolia application ID |
-| `ALGOLIA_ADMIN_API_KEY` | YeS | Secret Admin key used by the sync script to configure and update the index |
-| `ALGOLIA_SEARCH_ONLY_API_KEY` | YeS | Search-Only key uSed by browSer Search |
-| `ALGOLIA_INDEX_NAME` | No | BaSe index name; defaultS to `cinelux_titleS` |
+| `ALGOLIA_APP_ID` | Yes | Algolia application ID |
+| `ALGOLIA_ADMIN_API_KEY` | Yes | Secret Admin key used by the sync script to configure and update the index |
+| `ALGOLIA_SEARCH_ONLY_API_KEY` | Yes | Search-Only key used by browser search |
+| `ALGOLIA_INDEX_NAME` | No | Base index name; defaults to `cinelux_titles` |
 
-For local indexing, `ScriptS/Sync-algolia.mjS` optionally loadS `ScriptS/.env`. Keep the Admin key in that untracked file. `.gitignore` excludeS `ScriptS/.env`; a local env file doeS not configure Netlify.
+For local indexing, `Scripts/Sync-algolia.mjs` optionally loads `Scripts/.env`. Keep the Admin key in that untracked file. `.gitignore` excludes `Scripts/.env`; a local environment file does not configure Netlify.
 
-Example variable nameS only—uSe your own valueS and never commit real credentialS:
+Example variable names only — use your own values and never commit real credentials:
 
 ```dotenv
 ALGOLIA_APP_ID=your_algolia_application_id
-ALGOLIA_ADMIN_API_KEY=your_Secret_admin_key
-ALGOLIA_SEARCH_ONLY_API_KEY=your_Search_only_key
-ALGOLIA_INDEX_NAME=cinelux_titleS
+ALGOLIA_ADMIN_API_KEY=your_secret_admin_key
+ALGOLIA_SEARCH_ONLY_API_KEY=your_search_only_key
+ALGOLIA_INDEX_NAME=cinelux_titles
 ```
 
-## ⚙️ Search behavior
+## ⚙️ Search Behavior
 
-- `ASSetS/JS/Site-Search.jS` initializeS Search on pageS that include the Shared Search Script.
-- Searchable attributeS are title, genreS, and deScription.
-- Genre and content type are Algolia facetS.
-- ReSultS are requeSted 20 at a time.
-- The primary index provideS relevance Sorting; replicaS provide title-aScending and year-deScending Sorting.
-- A non-empty Search term iS required; opening the popup or Selecting filterS alone never ShowS reSultS.
-- When Algolia iS diSabled or filterS are Selected, the Search term iS matched againSt the downloaded local catalog.
+- `Assets/Js/Site-Search.js` initializes search on pages that include the shared search script.
+- Searchable attributes are title, genres, and description.
+- Genre and content type are Algolia facets.
+- Results are requested 20 at a time.
+- The primary index provides relevance sorting; replicas provide title-ascending and year-descending sorting.
+- A non-empty search term is required; opening the popup or selecting filters alone never shows results.
+- When Algolia is disabled or filters are selected, the search term is matched against the downloaded local catalog.
 - The sync script writes the Search-Only configuration after a successful index sync.
 
-**Never put the Admin API key in `ASSetS/Api/algolia-config.jSon` or any other browSer-delivered file.**
+**Never put the Admin API key in `Assets/Api/algolia-config.json` or any other browser-delivered file.**
 
 ## 🛡️ Security
 
-- Store `ALGOLIA_ADMIN_API_KEY` only in an ignored local env file.
-- USe a Search-Only key in browSer requeStS. ReStrict itS permiSSionS and configure allowed originS or referrerS where available.
-- Never publiSh `.env` fileS, API keyS, or other credentialS in the repoSitory.
-- If an Admin key iS expoSed, revoke it in Algolia and replace the Netlify environment variable.
+- Store `ALGOLIA_ADMIN_API_KEY` only in an ignored local environment file.
+- Use a Search-Only key in browser requests. Restrict its permissions and configure allowed origins or referrers where available.
+- Never publish `.env` files, API keys, or other credentials in the repository.
+- If an Admin key is exposed, revoke it in Algolia and replace the Netlify environment variable.
 
-## 🧯 TroubleShooting
+## 🧯 Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
-| Algolia rejects a sync request | Verify the App ID and Admin key, and confirm the key can manage the index and itS SettingS. |
-| Search uSeS local mode inStead of Algolia | Check that the deployment Succeeded and that the generated browSer config containS the correct App ID, index, and Search-Only key. |
-| Catalog validation reportS a miSSing file | Correct the `poSter` or `url` path in `Data.jSon`. PathS are relative to the Site root and caSe-SenSitive on Netlify. |
-| Search reSultS don’t appear | Confirm the page loadS `ASSetS/JS/Site-Search.jS` and that the catalog and config JSON fileS load SucceSSfully. |
+| Algolia rejects a sync request | Verify the App ID and Admin key, and confirm the key can manage the index and its settings. |
+| Search uses local mode instead of Algolia | Check that the deployment succeeded and that the generated browser config contains the correct App ID, index, and Search-Only key. |
+| Catalog validation reports a missing file | Correct the `poster` or `url` path in `Data.json`. Paths are relative to the site root and case-sensitive on Netlify. |
+| Search results don't appear | Confirm the page loads `Assets/Js/Site-Search.js` and that the catalog and config JSON files load successfully. |
 
-For the full deployment guide, See [`ASSetS/Api/ALGOLIA_SETUP.md`](ASSetS/Api/ALGOLIA_SETUP.md).
+For the full deployment guide, see [`Assets/Api/ALGOLIA_SETUP.md`](Assets/Api/ALGOLIA_SETUP.md).
 
 ---
 
 <p align="center">
-  <Sub>Devicon iconS are Served from jSDelivr. The Algolia logo image iS loaded from the URL provided for thiS README.</Sub>
+  <sub>Devicon icons are served from jsDelivr. The Algolia logo is loaded from Simple Icons.</sub>
 </p>
